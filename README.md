@@ -4,9 +4,9 @@ Cloud CA demonstration built using AWS CA Terraform Module
 ## IMPORTANT
 If cloning this repository to use as a basis for your own CA, it's essential that you:
 * Update to the latest version of the CA
-* Delete the CSR files in the [csr directory](./certs/dev/csrs/)
-* Delete references to these files in [locals.tf](./locals.tf) and [tls.json](./certs/dev/tls.json)
-* Replace the contents of [revoked.json](./certs/dev/revoked.json) with an empty list `[]`
+* Delete the CSR files in the csr directories, [certs/serverless/dev/csrs](./certs/serverless/dev/csrs/) and [certs/pqc/dev/csrs](./certs/pqc/dev/csrs/)
+* Delete references to these files in [locals.tf](./locals.tf) and the `tls.json` files, [certs/serverless/dev/tls.json](./certs/serverless/dev/tls.json) and [certs/pqc/dev/tls.json](./certs/pqc/dev/tls.json)
+* Replace the contents of the `revoked.json` files, [certs/serverless/dev/revoked.json](./certs/serverless/dev/revoked.json) and [certs/pqc/dev/revoked.json](./certs/pqc/dev/revoked.json), with an empty list `[]`
 * Change the domain name listed in [variables.tf](variables.tf) to one for which there's a hosted zone in your AWS account 
 
 ## CA Overview
@@ -19,7 +19,8 @@ resource names, CA names and published file names differ, prefixed `serverless-`
 * ECDSA Issuing and Root CA
 * Public certs and CRL
 * Environment: `dev`
-* Certs issued from CSR files
+* Certs issued from CSR files in its own GitOps directory, [certs/serverless/dev](./certs/serverless/dev),
+  set using `cert_info_path`
 * Revoked certificate
 
 ### ML-DSA CA - project `pqc` ([ca-pqc.tf](./ca-pqc.tf))
@@ -34,8 +35,9 @@ resource names, CA names and published file names differ, prefixed `serverless-`
 * Environment: `dev`
 * Shares the ECDSA CA's Slack OAuth token secret via `existing_slack_secret_name`, so no
   second secret is created and the token value is only uploaded once
-* Shares the same [certs/dev](./certs/dev) GitOps files as the ECDSA CA, so the same
-  certificates are also issued from this post-quantum hierarchy
+* Certs issued from CSR files in its own GitOps directory, [certs/pqc/dev](./certs/pqc/dev),
+  set using `cert_info_path`, so certificates can be issued and revoked independently of
+  the ECDSA CA
 * See the [Post Quantum Cryptography how-to guide](https://serverlessca.com/how-to-guides/pqc-ca/)
 
 ## CA Certificates and CRLs

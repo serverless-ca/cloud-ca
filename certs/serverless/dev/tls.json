@@ -1,0 +1,36 @@
+[
+    {
+        "common_name": "Cloud Architect",
+        "lifetime": 365,
+        "csr_file": "cloud-architect.csr"
+    },
+    {
+        "common_name": "Cloud Engineer",
+        "lifetime": 365,
+        "csr_file": "cloud-engineer.csr"
+    },
+    {
+        "common_name": "server.cloud-ca.com",
+        "sans": ["server.cloud-ca.com", "server2.cloud-ca.com"],
+        "lifetime": 365,
+        "csr_file": "server-cloud-ca-com.csr"
+    },
+    {
+        "common_name": "server.example.com",
+        "purposes": ["server_auth"],
+        "sans": ["server.example.com", "server2.example.com"],
+        "lifetime": 365,
+        "csr_file": "server-cert-request.csr",
+        "organization": "Example Corp",
+        "organizational_unit": "Engineering"
+    },
+    {
+        "common_name": "test-expiry.example.com",
+        "purposes": ["server_auth"],
+        "sans": ["test-expiry.example.com"],
+        "lifetime": 1,
+        "csr_file": "test-expiry.csr",
+        "organization": "Example Corp",
+        "organizational_unit": "DevOps"
+    }
+]

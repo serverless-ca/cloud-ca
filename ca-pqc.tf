@@ -9,7 +9,8 @@ module "certificate_authority_pqc" {
   existing_slack_secret_name = module.certificate_authority.slack_secret_name
   hosted_zone_domain         = var.hosted_zone_domain
   cert_info_files            = ["tls", "revoked", "revoked-root-ca"]
-  csr_files                  = tolist(fileset("${path.module}/certs/dev/csrs", "*.csr"))
+  cert_info_path             = "${path.module}/certs/pqc/dev"
+  csr_files                  = tolist(fileset("${path.module}/certs/pqc/dev/csrs", "*.csr"))
   issuing_ca_info            = local.pqc_issuing_ca_info
   issuing_ca_key_spec        = "ML_DSA_44"
   root_ca_info               = local.pqc_root_ca_info
