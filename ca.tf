@@ -7,9 +7,9 @@ module "certificate_authority" {
   cert_info_files     = ["tls", "revoked", "revoked-root-ca"]
   csr_files           = tolist(fileset("${path.module}/certs/dev/csrs", "*.csr"))
   issuing_ca_info     = local.issuing_ca_info
-  issuing_ca_key_spec = "ECC_NIST_P256"
+  issuing_ca_key_spec = "ECC_NIST_P384"
   root_ca_info        = local.root_ca_info
-  root_ca_key_spec    = "ECC_NIST_P256"
+  root_ca_key_spec    = "ECC_NIST_P384"
   public_crl          = true
   slack_channels      = ["devsecops-dev"]
   slack_token         = var.slack_token
