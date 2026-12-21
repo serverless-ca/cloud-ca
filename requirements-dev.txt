@@ -1,5 +1,5 @@
 assertpy==2.36.1
-boto3==1.44.19
+boto3==1.44.23
 black==26.12.0
 cryptography==50.0.2
 prospector==1.21.0
